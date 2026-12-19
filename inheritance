@@ -1,0 +1,76 @@
+class Person:
+    def __init__(self, ad, soyad, yas):
+        self.ad = ad
+        self.soyad = soyad
+        self.yas = yas
+
+    def melumat(self):
+        print(f"Ad: {self.ad}, Soyad: {self.soyad}, Yaş: {self.yas}")
+
+    def salamla(self):
+        print(f"Salam, mənim adım {self.ad} {self.soyad}.")
+
+
+class Student(Person):
+    def __init__(self, ad, soyad, yas, telebe_nomresi, ixtisas):
+        super().__init__(ad, soyad, yas)
+        self.telebe_nomresi = telebe_nomresi
+        self.ixtisas = ixtisas
+        self.qiymetler = []
+
+    def qiymet_elave_et(self, qiymet):
+        self.qiymetler.append(qiymet)
+
+    def orta_bal(self):
+        return sum(self.qiymetler) / len(self.qiymetler) if self.qiymetler else 0
+
+    def melumat(self):
+        super().melumat()
+        print(f"Tələbə №: {self.telebe_nomresi}, İxtisas: {self.ixtisas}, "
+              f"Orta bal: {self.orta_bal():.1f}")
+
+    def study(self):
+        print(f"{self.ad} dərs oxuyur.")
+
+
+class Teacher(Person):
+    def __init__(self, ad, soyad, yas, fenn, maas):
+        super().__init__(ad, soyad, yas)
+        self.fenn = fenn
+        self.maas = maas
+
+    def melumat(self):
+        super().melumat()
+        print(f"Fənn: {self.fenn}, Maaş: {self.maas} AZN")
+
+    def teach(self):
+        print(f"{self.ad} müəllim {self.fenn} fənnini tədris edir.")
+
+
+if __name__ == "__main__":
+    s1 = Student("Oqtay", "Memmedzade", 18, 101, "Kompüter elmleri")
+    s1.qiymet_elave_et(90)
+    s1.qiymet_elave_et(85)
+
+    t1 = Teacher("Mulayim", "Rizvanova", 30, "Proqramlasdirma Texnologiyalari", 5000)
+
+    print("--- Student ---")
+    s1.salamla()
+    s1.melumat()
+    s1.study()
+
+    print("\n--- Teacher ---")
+    t1.salamla()
+    t1.melumat()
+    t1.teach()
+
+    print("\n--- Polimorfizm ---")
+    for p in (s1, t1):
+        p.melumat()
+        print()
+
+    print("--- Yoxlamalar ---")
+    print("isinstance(s1, Person):", isinstance(s1, Person))
+    print("isinstance(t1, Student):", isinstance(t1, Student))
+    print("issubclass(Teacher, Person):", issubclass(Teacher, Person))
+    print("MRO:", [c.__name__ for c in Student.mro()])
